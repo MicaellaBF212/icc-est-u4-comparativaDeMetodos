@@ -4,10 +4,10 @@ import models.Persona;
 
 public class SortPersonaMethods {
     public void insertionSort(Persona[] personas){
-        for (int i = 0; i < personas.length; i++) {
+        for (int i = 1; i < personas.length; i++) {
             Persona key = personas[i];
             int j = i-1;
-            while (j>=0 && personas[j].getCriterioOrdenamiento()<key.getCriterioOrdenamiento()) {
+            while (j>=0 && personas[j].getCriterioOrdenamiento()>key.getCriterioOrdenamiento()) {
                 personas[j+1] = personas[j];
                 j--;
             }
@@ -23,6 +23,8 @@ public class SortPersonaMethods {
     }
 
     private int particionar(Persona[] personas, int inicio , int fin){
+        int medio = (inicio+fin)/2;
+        intercambiar(personas,medio,fin);
         Persona pivote = personas[fin];
         int i = inicio -1;
         for (int j = inicio; j < fin; j++) {
